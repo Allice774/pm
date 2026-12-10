@@ -18,38 +18,37 @@ export const getSales = async () => {
     .select('*')
     .order('sold_at', { ascending: false });
 
-  if (error) throw error;
+  if (error) {
+    console.error('Get sales error:', error);
+    throw new Error(error.message);
+  }
+
   return data as Sale[];
 };
 
-// Add a sale
+// Complete a sale and automatically reduce stock
 export const addSale = async (sale: Sale) => {
-  if (sale.quantity <= 0) {
+  if (!sale.medicine_id) {
+    throw new Error('Please select a medicine');
+  }
+
+  if (!Number.isInteger(sale.quantity) || sale.quantity <= 0) {
     throw new Error('Quantity must be greater than zero');
   }
 
-  const { data: medicine, error: fetchError } = await supabase
-    .from('medicines')
-    .select('quantity')
-    .eq('id', sale.medicine_id)
-    .single();
+  const { data, error } = await supabase.rpc('complete_sale', {
+    p_medicine_id: sale.medicine_id,
+    p_quantity: sale.quantity
+  });
 
-  if (fetchError) throw fetchError;
-
-  if (medicine.quantity < sale.quantity) {
-    throw new Error('Insufficient stock available');
+  if (error) {
+    console.error('Complete sale error:', error);
+    throw new Error(error.message);
   }
 
-  const { data, error } = await supabase
-    .from('sales')
-    .insert([{
-      ...sale,
-      total_amount: sale.quantity * sale.unit_price
-    }])
-    .select()
-    .single();
-
-  if (error) throw error;
+  if (!data) {
+    throw new Error('Sale could not be completed');
+  }
 
   return data as Sale;
 };

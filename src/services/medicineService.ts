@@ -32,7 +32,11 @@ export const addMedicine = async (medicine: Medicine) => {
     .select()
     .single();
 
-  if (error) throw error;
+  if (error) {
+    console.error('Add medicine error:', error);
+    throw new Error(error.message);
+  }
+
   return data as Medicine;
 };
 
