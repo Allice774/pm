@@ -1,8 +1,10 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { testConnection } from './lib/testConnection'
 import Sidebar from './components/Sidebar'
 import Dashboard from './pages/Dashboard'
 import Inventory from './pages/Inventory'
+import StockManagement from './pages/StockManagement'
 import Sales from './pages/Sales'
 import Prescriptions from './pages/Prescriptions'
 import ExpiryManagement from './pages/ExpiryManagement'
@@ -11,6 +13,10 @@ import './App.css'
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
 
+  useEffect(() => {
+    testConnection()
+  }, [])
+
   const renderPage = () => {
     switch (activePage) {
       case 'Dashboard':
@@ -18,6 +24,9 @@ function App() {
 
       case 'Inventory':
         return <Inventory />
+
+      case 'Stock Management':
+        return <StockManagement />
 
       case 'Sales':
         return <Sales />
