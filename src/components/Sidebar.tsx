@@ -8,6 +8,7 @@ function Sidebar({ activePage, setActivePage }: SidebarProps) {
   const menuItems = [
     'Dashboard',
     'Inventory',
+    'Stock Management',
     'Sales',
     'Prescriptions',
     'Expiry Management'
