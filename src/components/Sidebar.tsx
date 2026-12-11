@@ -21,7 +21,12 @@ function Sidebar({
 
   return (
     <aside className="sidebar">
-      <h2>💊 MediCare</h2>
+
+      {/* Website Branding */}
+      <div className="sidebar-brand">
+  <h1>💊 MEDICARE 💊</h1>
+  <p>PHARMACY MANAGEMENT SYSTEM</p>
+</div>
 
       <p className="sidebar-label">MAIN MENU</p>
 
@@ -42,12 +47,6 @@ function Sidebar({
         ))}
       </nav>
 
-      <div className="sidebar-footer">
-        <span>🌿</span>
-        <p>Your pharmacy, organized.</p>
-        <small>MediCare Management</small>
-      </div>
-
       <button
         type="button"
         className="logout-button"
@@ -55,6 +54,7 @@ function Sidebar({
       >
         ↪ Logout
       </button>
+
     </aside>
   )
 }
